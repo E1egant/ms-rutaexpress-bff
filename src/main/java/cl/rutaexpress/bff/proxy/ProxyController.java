@@ -29,12 +29,13 @@ public class ProxyController {
                 "/api/catalog", props.catalogUrl(),
                 "/api/audit", props.auditUrl(),
                 "/api/reports", props.reportUrl(),
-                "/api/notifications", props.notifyUrl());
+                "/api/notifications", props.notifyUrl(),
+                "/api/rabbit", props.rabbitAdminUrl());
     }
 
     @RequestMapping({"/api/shipments/**", "/api/shipments", "/api/catalog/**", "/api/catalog",
             "/api/audit/**", "/api/audit", "/api/reports/**", "/api/reports",
-            "/api/notifications/**", "/api/notifications"})
+            "/api/notifications/**", "/api/notifications", "/api/rabbit/**", "/api/rabbit"})
     public ResponseEntity<byte[]> forward(HttpServletRequest request,
             @RequestBody(required = false) byte[] body) {
         String path = request.getRequestURI();

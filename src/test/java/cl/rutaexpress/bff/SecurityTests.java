@@ -18,7 +18,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.test.web.servlet.MockMvc;
 
-@SpringBootTest(properties = "rutaexpress.services.shipments-url=http://localhost:1")
+@SpringBootTest(properties = {"rutaexpress.services.shipments-url=http://localhost:1", "rutaexpress.services.rabbit-admin-url=http://localhost:1"})
 @AutoConfigureMockMvc
 class SecurityTests {
 
@@ -62,6 +62,14 @@ class SecurityTests {
                 .andExpect(status().isBadGateway());
         mvc.perform(patch("/api/shipments/1/status").with(jwt().authorities(new SimpleGrantedAuthority("ROLE_CLIENTE"))))
                 .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void administradorRabbitSoloParaAdmin() throws Exception {
+        mvc.perform(get("/api/rabbit/queues/q.demo").with(jwt().authorities(new SimpleGrantedAuthority("ROLE_OPERADOR"))))
+                .andExpect(status().isForbidden());
+        mvc.perform(get("/api/rabbit/queues/q.demo").with(jwt().authorities(new SimpleGrantedAuthority("ROLE_ADMIN"))))
+                .andExpect(status().isBadGateway());
     }
 
     @Test
