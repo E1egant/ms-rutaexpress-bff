@@ -30,12 +30,14 @@ public class ProxyController {
                 "/api/audit", props.auditUrl(),
                 "/api/reports", props.reportUrl(),
                 "/api/notifications", props.notifyUrl(),
-                "/api/rabbit", props.rabbitAdminUrl());
+                "/api/rabbit", props.rabbitAdminUrl(),
+                "/api/kafka", props.kafkaAdminUrl());
     }
 
     @RequestMapping({"/api/shipments/**", "/api/shipments", "/api/catalog/**", "/api/catalog",
             "/api/audit/**", "/api/audit", "/api/reports/**", "/api/reports",
-            "/api/notifications/**", "/api/notifications", "/api/rabbit/**", "/api/rabbit"})
+            "/api/notifications/**", "/api/notifications", "/api/rabbit/**", "/api/rabbit",
+            "/api/kafka/**", "/api/kafka"})
     public ResponseEntity<byte[]> forward(HttpServletRequest request,
             @RequestBody(required = false) byte[] body) {
         String path = request.getRequestURI();

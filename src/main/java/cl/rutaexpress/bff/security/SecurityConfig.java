@@ -58,7 +58,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/catalog/**").hasRole(ADMIN)
                         .requestMatchers("/api/reports/**").hasRole(ADMIN)
                         .requestMatchers("/api/notifications/**").hasRole(ADMIN)
-                        .requestMatchers("/api/rabbit/**").hasRole(ADMIN)
+                        .requestMatchers("/api/rabbit/**", "/api/kafka/**").hasRole(ADMIN)
                         .requestMatchers("/api/audit/**").hasAnyRole(ADMIN, AUDITOR)
                         .anyRequest().denyAll())
                 .oauth2ResourceServer(oauth -> oauth
